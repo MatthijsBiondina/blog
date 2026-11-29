@@ -5,7 +5,8 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 
 # Rows 0–6 sit above the baseline. Row 7 holds descenders.
-patterns = json.loads(Path(__file__).with_name('atlas-eight.json').read_text())
+font_dir = Path(__file__).resolve().parents[1] / 'public' / 'assets' / 'fonts'
+patterns = json.loads((font_dir / 'atlas-eight.json').read_text())
 glyphs, metrics, cmap = {}, {}, {}
 for char, bitmap in [('.notdef', ('####',) + ('#..#',)*5 + ('####','....')), *patterns.items()]:
     name = char if char == '.notdef' else f'uni{ord(char):04X}'
@@ -32,4 +33,4 @@ font.setupNameTable(dict(familyName='Atlas Eight', styleName='Regular',
                          psName='AtlasEight-Regular', fullName='Atlas Eight Regular'))
 font.setupOS2(sTypoAscender=896, sTypoDescender=-128, usWinAscent=896, usWinDescent=128)
 font.setupPost()
-font.save(Path(__file__).with_name('AtlasEight.ttf'))
+font.save(font_dir / 'AtlasEight.ttf')

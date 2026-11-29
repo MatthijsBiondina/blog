@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vreugdesteen</title>
+    <link rel="stylesheet" href="../css/atlas.css">
+    <style>
+      html, body { overflow: hidden; overscroll-behavior: none; }
+      #stage { touch-action: pinch-zoom; }
+      #hallway { position: absolute; touch-action: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="display" aria-hidden="true"></canvas>
+    <main id="stage" aria-label="Vreugdesteen">
+      <p class="reader">A closed double door stands between two red banners.</p>
+      <div id="hallway" aria-hidden="true"></div>
+      <p class="reader">Compass, Magic Atlas, lantern, and 41 silver crowns.</p>
+      <nav aria-label="Movement">
+        <button>Turn left</button>
+        <button>Step forward</button>
+        <button>Turn right</button>
+        <button>Step left</button>
+        <button>Step back</button>
+        <button>Step right</button>
+      </nav>
+    </main>
+    <script type="module" src="./hud.js"></script>
+  </body>
+</html>

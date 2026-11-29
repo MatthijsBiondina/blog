@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Matthijs’s Atlas</title>
+    <link rel="stylesheet" href="./css/atlas.css">
+  </head>
+  <body>
+    <canvas id="display" aria-hidden="true"></canvas>
+    <main id="stage" aria-label="Matthijs’s Atlas">
+      <div class="reader">
+        <h1 id="heading">Project Atlas</h1>
+        <article aria-live="polite">
+          <h2 id="title"></h2>
+          <p id="description"></p>
+        </article>
+      </div>
+      <nav id="contents" aria-label="Contents" hidden>
+      </nav>
+      <nav id="sources" aria-label="Library books">
+        <a id="library-book" href="mtg/qa/come-back-wrong-commander.html" hidden>Come Back Wrong</a>
+        <a href="mtg/qa/hive-mind-final-fortune.html" hidden>Hive Mind and Final Fortune</a>
+      </nav>
+      <nav id="navigation" aria-label="Atlas pages">
+        <button id="prev" aria-label="Previous page"></button>
+        <button id="next" aria-label="Next page"></button>
+        <button id="exit" aria-label="Exit to contents"></button>
+      </nav>
+    </main>
+    <script type="module" src="./js/atlas.js?v=2"></script>
+  </body>
+</html>

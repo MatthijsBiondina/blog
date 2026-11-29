@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hive Mind and Final Fortune | Matthijs’s Atlas</title>
+    <link rel="stylesheet" href="../../css/atlas.css">
+  </head>
+  <body>
+    <main aria-label="Magic rules library">
+      <h1>Hive Mind and Final Fortune</h1>
+      <article id="book">
+        <section>
+          <h2>Hive Mind and Final Fortune</h2>
+          <img data-gap-after="12" alt="Hive Mind and Final Fortune flank a table. Clockwise from the top sit A, B, C, and D." src="./hive-mind-final-fortune/fortune-table-176.png" data-landscape="./hive-mind-final-fortune/fortune-table-288.png">
+          <p>It is A's turn. Hive Mind is on the battlefield. A casts Final Fortune. Everyone passes priority whenever they can.</p>
+          <p>In what order do the Final Fortunes resolve? In what order are the extra turns taken?</p>
+        </section>
+        <section>
+          <h2>A casts Final Fortune</h2>
+          <figure data-turn-diagram>
+            <ol>
+              <li data-stack="A" data-action="Put trigger on stack">A casts the original. Casting an instant triggers Hive Mind.</li>
+              <li data-stack="H A">The trigger goes above the original. It resolves next.</li>
+            </ol>
+          </figure>
+          <a class="citation" href="https://mtg.wtf/card/m10/54/Hive-Mind">Hive Mind rulings</a>
+        </section>
+        <section>
+          <h2>Hive Mind makes the copies</h2>
+          <figure data-turn-diagram>
+            <ol>
+              <li data-stack="A" data-action="Reveal B's copy">Hive Mind's trigger is resolving. Each other player copies the spell in turn order.</li>
+              <li data-stack="B A" data-action="Reveal C's copy">B puts a copy above A's original. The trigger is still resolving.</li>
+              <li data-stack="C B A" data-action="Reveal D's copy">C puts a copy above B's. Nobody gets priority between copies.</li>
+              <li data-stack="D C B A">D puts the last copy on top. Hive Mind's one trigger has finished resolving.</li>
+            </ol>
+          </figure>
+          <a class="citation" href="https://mtg.wtf/card/m10/54/Hive-Mind">Hive Mind rulings</a>
+        </section>
+        <section>
+          <h2>Resolve the Final Fortunes</h2>
+          <figure data-turn-diagram>
+            <ol>
+              <li data-stack="D C B A" data-action="Resolve D's copy">Final Fortune says to take an extra turn <strong>after this one</strong>. A's regular turn is happening now.</li>
+              <li data-stack="C B A" data-extra="D" data-action="Resolve C's copy">D's extra turn goes after A's current turn. When C's copy says 'after this one,' which turn does it mean?</li>
+              <li data-stack="B A" data-extra="CD" data-rule="500.7" data-action="Resolve B's copy">Still A's current turn. C goes ahead of D. Rule 500.7 says, “The most recently created turn will be taken first.”</li>
+              <li data-stack="A" data-extra="BCD" data-action="Resolve A's original">B goes ahead of C and D. Only A's original remains. Where will A's extra turn go?</li>
+              <li data-extra="ABCD">The stack is empty. A's current turn continues. A's extra turn is next, followed by B's, C's, and D's.</li>
+            </ol>
+          </figure>
+          <a class="citation" href="https://mtg.wtf/card/7ed/182/Final-Fortune">Final Fortune rulings</a>
+        </section>
+        <section>
+          <h2>The two orders</h2>
+          <h3>Spells resolve</h3>
+          <p>D → C → B → A</p>
+          <p>D's copy resolved first. Each spell put its extra turn immediately after A's current turn, so D's extra turn ended up last.</p>
+          <h3 data-column-start>Extra turns in the queue</h3>
+          <p>A → B → C → D</p>
+          <p>D is scheduled last. At each extra turn's end step its player loses. If A, B, and C lose this way, D wins before taking a turn.</p>
+          <a class="citation" href="https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt#:~:text=500.7.%20Some%20effects">Rule 500.7</a>
+        </section>
+      </article>
+    </main>
+    <script type="module" src="../../js/atlas.js"></script>
+  </body>
+</html>
