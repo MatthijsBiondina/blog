@@ -1,5 +1,7 @@
 import { pixelViewport } from '../js/pixel-viewport.js';
 
+import { champions, portraitUrl } from './characters/roster.js';
+
 const screen = document.createElement('canvas');
 const ctx = screen.getContext('2d', {alpha: false});
 const stage = document.querySelector('#stage');
@@ -15,6 +17,15 @@ async function image(name) {
 
 async function start() {
   const [stone, frame, instruments] = await Promise.all([image('stone'), image('surround'), image('instruments')]);
+  const selector = document.querySelector('#champion');
+  const selected = champions.find(c => c.id === new URLSearchParams(location.search).get('champion'));
+  let portrait;
+  if (selected) {
+    portrait = new Image();
+    portrait.src = portraitUrl(selected);
+    await portrait.decode();
+    selector.textContent = selected.name + ' — choose a champion';
+  }
   const hallway = document.querySelector('#hallway');
   let gesture = null;
   let feedbackTimer;
@@ -61,6 +72,21 @@ async function start() {
     }
   }
 
+  function drawPortraitInventory() {
+    const y = screen.height - 21;
+    const filledWidth = 84; // Left arrow and three occupied slots.
+    const rightArrowX = screen.width - 22;
+    panel(85, 179, filledWidth, 21, 0, y);
+    const emptyWidth = rightArrowX - filledWidth;
+    const slots = Math.ceil(emptyWidth / 21);
+    for (let i = 0; i < slots; i++) {
+      const start = Math.round(i * emptyWidth / slots);
+      const end = Math.round((i + 1) * emptyWidth / slots);
+      panel(169 + (i % 6) * 21, 179, end - start, 21, filledWidth + start, y);
+    }
+    panel(295, 179, 22, 21, rightArrowX, y);
+  }
+
   function draw() {
     const tall = screen.width === 200;
     ctx.imageSmoothingEnabled = false;
@@ -81,8 +107,7 @@ async function start() {
       panel(83, 122, screen.width - 2, 21, 0, statusY);
       panel(316, 122, 2, 21, screen.width - 2, statusY);
       panel(167, 143, 66, 35, 67, 205);
-      panel(85, 179, 157, 21, 11, 295);
-      panel(296, 179, 21, 21, 168, 295);
+      drawPortraitInventory();
     } else {
       engraving();
 
@@ -90,6 +115,14 @@ async function start() {
       panel(167, 143, 66, 35);  // Portrait and status bars
       panel(11, 179, 43, 21);   // Utility buttons
       panel(85, 179, 232, 21);  // Inventory
+    }
+    const faceX = tall ? 68 : 168;
+    const faceY = tall ? 206 : 144;
+    viewport.place(selector, faceX, faceY, 32, 32);
+    if (portrait) ctx.drawImage(portrait, faceX, faceY, 32, 32);
+    if (selector.matches(':focus-visible')) {
+      ctx.strokeStyle = '#ffe283';
+      ctx.strokeRect(faceX + .5, faceY + .5, 31, 31);
     }
     hallway.hidden = !tall;
     if (tall) viewport.place(hallway, 0, hallwayY, hallwayWidth, hallwayHeight);
@@ -173,6 +206,8 @@ async function start() {
     viewport.fit();
     draw();
   }
+  selector.addEventListener('focus', draw);
+  selector.addEventListener('blur', draw);
   resize();
   viewport.observe(resize);
 }

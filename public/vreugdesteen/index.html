@@ -8,6 +8,7 @@
     <style>
       html, body { overflow: hidden; overscroll-behavior: none; }
       #stage { touch-action: pinch-zoom; }
+      #champion { position: absolute; opacity: 0; }
       #hallway { position: absolute; touch-action: none; }
     </style>
   </head>
@@ -17,6 +18,7 @@
       <p class="reader">A closed double door stands between two red banners.</p>
       <div id="hallway" aria-hidden="true"></div>
       <p class="reader">Compass, Magic Atlas, lantern, and 41 silver crowns.</p>
+      <a id="champion" href="./characters/">Choose a champion</a>
       <nav aria-label="Movement">
         <button>Turn left</button>
         <button>Step forward</button>
