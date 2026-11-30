@@ -1,6 +1,8 @@
 import { pixelViewport } from '../js/pixel-viewport.js';
 
-import { champions, portraitUrl } from './characters/roster.js';
+import { champions } from './characters/roster.js';
+
+import { animatePortraits, loadPortrait } from './characters/blink.js';
 
 const screen = document.createElement('canvas');
 const ctx = screen.getContext('2d', {alpha: false});
@@ -19,11 +21,8 @@ async function start() {
   const [stone, frame, instruments] = await Promise.all([image('stone'), image('surround'), image('instruments')]);
   const selector = document.querySelector('#champion');
   const selected = champions.find(c => c.id === new URLSearchParams(location.search).get('champion'));
-  let portrait;
+  const portrait = selected && await loadPortrait(selected);
   if (selected) {
-    portrait = new Image();
-    portrait.src = portraitUrl(selected);
-    await portrait.decode();
     selector.textContent = selected.name + ' — choose a champion';
   }
   const hallway = document.querySelector('#hallway');
@@ -119,7 +118,7 @@ async function start() {
     const faceX = tall ? 68 : 168;
     const faceY = tall ? 206 : 144;
     viewport.place(selector, faceX, faceY, 32, 32);
-    if (portrait) ctx.drawImage(portrait, faceX, faceY, 32, 32);
+    portrait?.draw(ctx, faceX, faceY);
     if (selector.matches(':focus-visible')) {
       ctx.strokeStyle = '#ffe283';
       ctx.strokeRect(faceX + .5, faceY + .5, 31, 31);
@@ -208,7 +207,8 @@ async function start() {
   }
   selector.addEventListener('focus', draw);
   selector.addEventListener('blur', draw);
-  resize();
+  viewport.fit();
+  animatePortraits(portrait ? [portrait] : [], draw);
   viewport.observe(resize);
 }
 

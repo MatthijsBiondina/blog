@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Choose a champion · Vreugdesteen</title>
     <link rel="stylesheet" href="../../css/atlas.css">
-    <style>#stage a { position: absolute; opacity: 0; }</style>
+    <style>
+      #audience { position: absolute; inset: 0; }
+      #stage a { position: absolute; opacity: 0; }
+    </style>
   </head>
   <body>
     <canvas id="display" aria-hidden="true"></canvas>
@@ -13,6 +16,12 @@
       <h1 class="reader">Choose a champion</h1>
       <p id="summons" class="reader">I have need of a champion. Who among you will volunteer to serve me?</p>
       <nav aria-label="Champions"></nav>
+      <section id="audience" role="dialog" aria-modal="true" aria-labelledby="question" aria-describedby="pitch" hidden>
+        <p id="pitch" class="reader"></p>
+        <h2 id="question" class="reader">Shall I serve you?</h2>
+        <a id="accept">Yes</a>
+        <button id="decline" type="button">No</button>
+      </section>
     </main>
     <script type="module" src="./selection.js"></script>
   </body>

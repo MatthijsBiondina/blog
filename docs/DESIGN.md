@@ -25,3 +25,7 @@ Matthijs recalls a possible 3 × 3 grid of monster positions inside a tile and a
 ## Atlas lettering and controls
 
 Use Atlas Eight for demo captions and prose. Glyphs occupy eight square-pixel rows, seven above the baseline and one for descenders. Caption rules are one logical pixel in brown (#925134). The letter reference gives body ink #592818. The map legend uses a separate five-pixel uppercase alphabet for future dense labels. The local demo takes its textured 20 × 20 arrow buttons and 38 × 20 EXIT plaque from the supplied atlas reference. Preserve the dark blue arrow faces, gold edging and black EXIT shadow with nearest-neighbor enlargement.
+
+### Portrait edits and animation frames
+
+Edit expressions, gaze, clothing and makeup on the full-resolution source photograph first. Use that edited photo to produce a full-resolution artwork master in the approved portrait’s framing and palette. Register and mask moving details on the master before the final 32 × 32 conversion. Keep the edited photograph and master with the portrait references so later revisions can start there.
